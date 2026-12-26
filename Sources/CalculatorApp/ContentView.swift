@@ -50,6 +50,7 @@ struct ContentView: View {
         .focusEffectDisabled()
         .focused($isFocused)
         .onAppear { isFocused = true }
+        .onCopyCommand { [NSItemProvider(object: calculator.display as NSString)] }
         .onKeyPress(phases: [.down, .repeat]) { press in
             // Leave shortcuts such as Command-W to the system.
             guard press.modifiers.isDisjoint(with: [.command, .control, .option]),
