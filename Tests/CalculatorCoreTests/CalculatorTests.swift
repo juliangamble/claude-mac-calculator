@@ -103,3 +103,22 @@ func overflow(multiplications: Int, expected: String) throws {
     let keys = "999999999999" + String(repeating: "× 999999999999", count: multiplications) + "="
     #expect(try display(after: keys) == expected)
 }
+
+@Test("Keyboard characters", arguments: [
+    ("7", Key.digit(7)),
+    (".", .decimalPoint),
+    ("+", .operation(.add)),
+    ("-", .operation(.subtract)),
+    ("*", .operation(.multiply)),
+    ("/", .operation(.divide)),
+    ("=", .equals),
+    ("\r", .equals),
+    ("\u{3}", .equals),
+    ("\u{1B}", .clear),
+    ("\u{7F}", .backspace),
+    ("a", nil),
+    ("٣", nil),
+] as [(Character, Key?)])
+func keyboard(character: Character, expected: Key?) {
+    #expect(Key(character) == expected)
+}
