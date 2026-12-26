@@ -57,3 +57,7 @@ Keys: digits, `.`, `+ - * /`, Return or `=`, Escape to clear, Backspace to delet
 - `Sources/CalculatorApp` – the window, buttons and keyboard input
 - `Tests` – the test cases
 - `scripts` – packages the app and draws its icon
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
